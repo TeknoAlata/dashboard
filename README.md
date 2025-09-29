@@ -1,73 +1,89 @@
-# Welcome to your Lovable project
+Create a fully functional AI-powered Bug Triage Dashboard in React + TailwindCSS (with shadcn/ui) featuring:
 
-## Project info
+🔑 Core Requirements
 
-**URL**: https://lovable.dev/projects/7bb774d9-e5a8-4ddf-973a-96cf4249b7a6
+Dark theme only (no theme switch)
+Neon Aqua #00F5D4 as primary accent (buttons, highlights, hover glow)
+Deep Violet #5A189A as secondary gradient/accent (sidebars, cards, charts)
+Futuristic design with glassmorphism overlays + gradient borders
+Typography: Manrope + Inter
+Smooth animations (Framer Motion): hover states, section transitions, loading skeletons
+Mobile-first responsive design with collapsible sidebar
+Interactive charts (Recharts): Bug severity distribution, resolution trends, AI insights
+Demo functions only: All buttons trigger placeholder actions (toast alerts)
 
-## How can I edit this code?
+🔒 Authentication
 
-There are several ways of editing your application.
+Login Page
+Fields: Email + Password
+Gradient-styled Sign In button (Neon Aqua → Deep Violet)
+Link to “Sign Up”
+Mobile-first card with glassy gradient design
 
-**Use Lovable**
+Sign Up Page
+Fields: Full Name, Email, Password
+Gradient Create Account button
+Link to “Already have an account? Log in”
+Consistent design with Login Page
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/7bb774d9-e5a8-4ddf-973a-96cf4249b7a6) and start prompting.
+Auth Flow
+Mock authentication (localStorage persistence)
+Redirect → Dashboard after login/signup
+Logout clears state → redirect back to login
 
-Changes made via Lovable will be committed automatically to this repo.
+📊 Dashboard Sections
+Sidebar Navigation (Left)
+Logo placeholder (TeknoAlata.com)
+Menu: Overview, Bug Reports, Analytics, Root Cause, Integrations, Reports, Settings
 
-**Use your preferred IDE**
+Collapsible on mobile
+1. Overview Dashboard
+KPI Cards:
+Total Bugs Reported
+Critical Bugs Today
+Avg. Resolution Time
+AI Accuracy %
+Line/Bar chart: Bug volume trend
+AI Insights Panel: “Top 3 Root Causes Today”
+Notifications: Alert banners for critical bugs pending
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+2. Bug Reports Management
+Table: ID, Title, Severity (color-coded badges), Status, Assigned Developer
+Filters: Severity, Status, Date
+Actions: Assign, Mark Resolved, Export (demo actions)
+Gradient hover glow for severity badges
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+3. Root Cause Analysis
+Visualization graph (pie/radar chart) of root causes
+AI-generated recommended fixes
+Drill-down: Select bug → show probable cause insight
 
-Follow these steps:
+4. Bug Analytics
+Historical charts:
+Bugs by category (UI, API, DB, Security)
+Avg. time-to-resolve
+Exportable analytics (demo CSV/PDF export)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+5. Integrations
+Integration cards (Jira, GitHub, GitLab, Trello)
+Neon Aqua hover glow effect
+“Connect” buttons (demo only)
+Modal placeholder for OAuth
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+6. Reports
+Generate QA Report (demo export)
+Preview with bug summary, criticality scores, root cause distribution
+Gradient download button
 
-# Step 3: Install the necessary dependencies.
-npm i
+7. Settings
+User profile + password update (mock only)
+Branding customization (logo placeholder)
+API key field (demo action)
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+🎨 Design System
+Dark mode only with Neon Aqua + Deep Violet accents
+Rounded-2xl cards, gradient borders, soft shadows
+Hover glow animations for cards & buttons
+Charts styled consistently for dark theme
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/7bb774d9-e5a8-4ddf-973a-96cf4249b7a6) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+⚡ The dashboard should feel enterprise-ready, futuristic, and interactive, built to showcase AI-driven bug triage insights in a dark-themed modern UI.
