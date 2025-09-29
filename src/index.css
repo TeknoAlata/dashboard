@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic AI Bug Triage Dashboard - Dark Theme Design System
+Primary: Neon Aqua #00F5D4, Secondary: Deep Violet #5A189A
+Typography: Manrope + Inter, Glassmorphism + Gradients
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark theme base colors */
+    --background: 220 15% 6%;
+    --foreground: 180 100% 98%;
+
+    /* Neon Aqua Primary */
+    --primary: 172 100% 48%;
+    --primary-foreground: 220 15% 6%;
+    --primary-glow: 172 100% 60%;
+
+    /* Deep Violet Secondary */
+    --secondary: 268 76% 32%;
+    --secondary-foreground: 180 100% 98%;
+    --secondary-light: 268 76% 40%;
+
+    /* Cards with glassmorphism */
+    --card: 220 15% 8%;
+    --card-foreground: 180 100% 98%;
+    --card-glass: 220 15% 12%;
+    --card-border: 172 30% 20%;
+
+    /* Glass overlays */
+    --glass-bg: 220 15% 10%;
+    --glass-border: 172 50% 25%;
+
+    /* Muted colors for subtle elements */
+    --muted: 220 15% 15%;
+    --muted-foreground: 180 20% 70%;
+
+    /* Accents and highlights */
+    --accent: 268 76% 25%;
+    --accent-foreground: 180 100% 98%;
+
+    /* Status colors */
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+
+    /* Form inputs */
+    --input: 220 15% 12%;
+    --border: 220 15% 18%;
+    --ring: 172 100% 48%;
+
+    /* Popover */
+    --popover: 220 15% 8%;
+    --popover-foreground: 180 100% 98%;
+
+    /* Sidebar specific */
+    --sidebar-background: 220 15% 5%;
+    --sidebar-foreground: 180 100% 98%;
+    --sidebar-primary: 172 100% 48%;
+    --sidebar-primary-foreground: 220 15% 6%;
+    --sidebar-accent: 268 76% 15%;
+    --sidebar-accent-foreground: 180 100% 98%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 172 100% 48%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(172 100% 48%) 0%, hsl(268 76% 32%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(268 76% 32%) 0%, hsl(268 76% 20%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(220 15% 8% / 0.8) 0%, hsl(220 15% 12% / 0.6) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(220 15% 10% / 0.4) 0%, hsl(172 30% 20% / 0.2) 100%);
+
+    /* Shadows and glows */
+    --shadow-neon: 0 0 20px hsl(172 100% 48% / 0.3);
+    --shadow-violet: 0 0 30px hsl(268 76% 32% / 0.4);
+    --shadow-glass: 0 8px 32px hsl(220 15% 3% / 0.5);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+  }
+
+  /* Force dark theme */
+  * {
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Glass morphism card variants */
+  .glass-card {
+    @apply bg-card-glass/40 backdrop-blur-md border border-glass-border/30;
+    background: linear-gradient(135deg, hsl(var(--glass-bg) / 0.4), hsl(var(--glass-bg) / 0.1));
+    box-shadow: 0 8px 32px hsl(var(--background) / 0.3);
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:bg-card-glass/60 hover:border-primary/40 hover:shadow-[0_0_20px_hsl(var(--primary)/0.3)];
+    transition: var(--transition-smooth);
+  }
+
+  /* Neon glow effects */
+  .neon-glow {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .neon-glow-hover {
+    transition: var(--transition-smooth);
+  }
+  
+  .neon-glow-hover:hover {
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.7), 0 0 30px hsl(var(--primary) / 0.5);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Status badges */
+  .status-critical {
+    @apply bg-destructive/20 text-destructive border-destructive/30;
+    box-shadow: 0 0 10px hsl(var(--destructive) / 0.3);
+  }
+
+  .status-high {
+    @apply bg-warning/20 text-warning border-warning/30;
+    box-shadow: 0 0 10px hsl(38 92% 50% / 0.3);
+  }
+
+  .status-medium {
+    @apply bg-primary/20 text-primary border-primary/30;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+  }
+
+  .status-low {
+    @apply bg-success/20 text-success border-success/30;
+    box-shadow: 0 0 10px hsl(var(--success) / 0.3);
+  }
+}
+
+@layer utilities {
+  /* Animation classes */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.5s ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px hsl(var(--primary) / 0.3); }
+  50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.6); }
+}
+
+@keyframes slide-in {
+  from { 
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
